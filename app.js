@@ -351,3 +351,10 @@ function sptRequireAdminPage() {
       scanKameraCallback = null;
     }
   });
+
+// Pendaftaran service worker agar aplikasi bisa dipasang di HP (PWA)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW gagal:', e); });
+  });
+}
