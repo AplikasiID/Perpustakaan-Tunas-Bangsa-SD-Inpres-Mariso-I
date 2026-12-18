@@ -376,11 +376,11 @@
     <button class="navbar-toggle" onclick="document.getElementById('mainMenu').classList.toggle('open')" aria-label="Buka menu">☰</button>
     <div class="menu" id="mainMenu">
       <a href="index.html">Dashboard</a>
-      <a href="buku.html">Buku</a>
-      <a href="anggota.html">Anggota</a>
       <a href="peminjaman.html">Peminjaman</a>
       <a class="active" aria-current="page" href="pengembalian.html">Pengembalian</a>
       <a href="kunjungan.html">Kunjungan</a>
+      <a href="buku.html">Buku</a>
+      <a href="anggota.html">Anggota</a>
       <a href="rincian.html">Rincian</a>
       <a href="laporan.html">Laporan</a>
       <a href="javascript:void(0)" onclick="doLogout(); return false;">Keluar</a>
@@ -470,12 +470,7 @@
 
     // Auto hide sidebar di mobile pada awal load
     window.addEventListener('load', function() {
-      if (window.innerWidth <= 768) {
-        const sidebar = document.getElementById('sidebarContent');
-        const header = document.getElementById('sidebarHeader');
-        sidebar.classList.add('hidden');
-        header.classList.add('collapsed');
-      }
+      // (HP) form dibiarkan terbuka; bisa dilipat lewat tombol header
     });
 
     // Handle window resize
@@ -485,9 +480,6 @@
       if (window.innerWidth > 768) {
         sidebar.classList.remove('hidden');
         header.classList.remove('collapsed');
-      } else {
-        sidebar.classList.add('hidden');
-        header.classList.add('collapsed');
       }
     });
 
