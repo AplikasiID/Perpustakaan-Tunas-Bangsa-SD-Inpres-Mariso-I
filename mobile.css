@@ -43,3 +43,23 @@
   .container { padding-left: 8px; padding-right: 8px; }
   .card { padding: 14px 12px; }
 }
+
+/* ======================================================
+   FORM (SIDEBAR) DI HP: tombol header tetap terlihat saat form dilipat
+   ====================================================== */
+@media (max-width: 768px) {
+  .sidebar.hidden { display: flex !important; max-height: none !important; opacity: 1 !important; overflow: visible !important; }
+  .sidebar.hidden > :not(.sidebar-header) { display: none !important; }
+  .sidebar-header { display: flex !important; }
+}
+
+/* ======================================================
+   NAVBAR HP: judul di kiri, tombol ☰ tetap di kanan (sebaris),
+   menu terbuka di bawahnya
+   ====================================================== */
+@media (max-width: 860px) {
+  .navbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .navbar-title { flex: 1 1 0; min-width: 0; }
+  .navbar-toggle { flex: 0 0 auto; margin-left: 10px; }
+  .navbar .menu { flex: 0 0 100%; }
+}
